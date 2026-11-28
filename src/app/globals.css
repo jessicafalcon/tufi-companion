@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+html {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--tufi-background);
+  color: var(--tufi-text);
+  font-family: var(--tufi-font-sans);
+}

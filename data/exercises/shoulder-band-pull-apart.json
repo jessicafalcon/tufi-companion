@@ -1,0 +1,54 @@
+{
+  "id": "shoulder-band-pull-apart",
+  "name": "Band pull-apart",
+  "version": "pull-apart-4",
+  "model": "pose",
+  "facing": "front",
+  "equipment": "elastic band",
+  "start": {
+    "description": "Sit tall facing the camera, arms straight out in front at chest height, holding the band with your hands shoulder-width apart.",
+    "measure": "chestWristSpread",
+    "min": 0.5,
+    "max": 2.6,
+    "holdMs": 1000
+  },
+  "repSignal": {
+    "measure": "chestWristSpread",
+    "enter": 3.2,
+    "exit": 2.8
+  },
+  "checkpoints": [
+    {
+      "id": "shrug",
+      "measure": "shrugRatio",
+      "limit": "max",
+      "threshold": 0.2,
+      "margin": 0.05,
+      "chosenBy": "Starting estimate, the same value as the lateral raise, not from the source and not yet measured on a clip. The measure is how much the shoulder-to-ear distance shortens against the person's own starting position.",
+      "priority": 1,
+      "cue": {
+        "text": "Keep your shoulders low as the band stretches.",
+        "sourceName": "Physitrack, exercise library: How to perform the band pull-aparts (weak support: only in the page's question section, and no physiotherapy guideline read lists this exercise)",
+        "sourceUrl": "https://www.physitrack.com/en-ie/exercise-library/how-to-perform-the-band-pull-aparts"
+      }
+    },
+    {
+      "id": "tempo",
+      "measure": "repMs",
+      "limit": "min",
+      "threshold": 1600,
+      "margin": 100,
+      "chosenBy": "Measured on one person in one run at the camera on 27 Nov 2026, with this file's rep levels (enter 3.2, exit 2.8): three deliberately fast reps read 917, 1,083 and 1,124 ms; six unhurried ones read 1,916 to 2,400 ms. Under 1,500 ms is flagged: 376 ms above the slowest fast rep and 416 ms under the quickest unhurried one. The line before this, under 1,200 ms, caught the fast reps by only 76 ms. Nobody else has been measured. The measure is the length of the rep, from the hands passing the enter level to coming back past the exit level. The source says the biggest mistake is going too fast and suggests a 2 second pause, with no lower limit.",
+      "priority": 2,
+      "cue": {
+        "text": "Not so fast: pause with the band stretched, then ease back.",
+        "sourceName": "EliteFTS, Band pull-aparts: dos and don'ts (weak support: a strength-training blog from 2020, author with no clinical credentials given)",
+        "sourceUrl": "https://elitefts.com/blogs/training/band-pull-aparts-dos-and-donts"
+      }
+    }
+  ],
+  "target": {
+    "sets": 1,
+    "reps": 6
+  }
+}

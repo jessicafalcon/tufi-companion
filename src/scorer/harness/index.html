@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tufi scorer harness</title>
+    <link rel="stylesheet" href="./harness.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Scorer harness</h1>
+      <p class="muted">
+        The camera scorer on its own, before it is joined to the session screen. The video stays in this page: nothing is
+        sent anywhere. Frame-rate spike: <a href="./spike.html">spike.html</a>.
+      </p>
+      <div class="row">
+        <select id="exercise" aria-label="Exercise"></select>
+        <button id="start" class="primary">Start the camera</button>
+        <button id="replay">Replay synthetic frames</button>
+        <button id="stop" disabled>Stop</button>
+        <button id="copy">Copy results</button>
+        <label><input id="routine" type="checkbox" /> Go on to the next exercise when a set is done</label>
+      </div>
+      <div class="columns">
+        <div>
+          <div class="stage">
+            <video id="video" playsinline muted></video>
+            <canvas id="overlay"></canvas>
+            <div id="count" class="count">0</div>
+            <div id="status" class="banner">Not started.</div>
+          </div>
+          <div class="panel" style="margin-top: 12px">
+            <h2>Cue</h2>
+            <div id="cue" class="cue muted">–</div>
+          </div>
+          <p class="muted" id="done"></p>
+          <p class="muted" id="live">–</p>
+          <p class="warn" id="unmeasured"></p>
+          <p class="muted">Recorded clip instead of the camera: <input id="clip" type="file" accept="video/*" /></p>
+          <div class="panel">
+            <h2>Reps</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>ms</th>
+                  <th>Form</th>
+                  <th>Faults</th>
+                  <th>Measurements</th>
+                </tr>
+              </thead>
+              <tbody id="reps"></tbody>
+            </table>
+            <p class="muted" id="discarded"></p>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <h2>Exercise file</h2>
+            <p class="muted">Edit a row and press "Use this" to try a threshold, a priority or a cue. Nothing is saved.</p>
+            <textarea id="file" spellcheck="false"></textarea>
+            <div class="row">
+              <button id="apply">Use this</button>
+              <span id="file-state" class="muted"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

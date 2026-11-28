@@ -1,0 +1,5 @@
+{
+  "version": "recorded-1",
+  "note": "Saved model outputs, keyed by task and the hash of the facts, replayed by MODEL_PROVIDER=recorded. It holds only outputs a real model wrote: `npm run model:replay -- --provider anthropic --save` adds the ones that pass the output check. It is empty until that has been run with a key, and for facts that are not here the template is shown.",
+  "outputs": []
+}

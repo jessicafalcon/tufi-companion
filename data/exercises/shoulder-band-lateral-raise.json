@@ -1,0 +1,67 @@
+{
+  "id": "shoulder-band-lateral-raise",
+  "name": "Lateral raise with a band",
+  "version": "lateral-raise-2",
+  "model": "pose",
+  "facing": "front",
+  "equipment": "elastic band",
+  "start": {
+    "description": "Sit tall facing the camera, the band under your feet and one end in each hand, arms down by your sides.",
+    "measure": "armRaiseDeg",
+    "max": 25,
+    "holdMs": 1000
+  },
+  "repSignal": {
+    "measure": "armRaiseDeg",
+    "enter": 50,
+    "exit": 30
+  },
+  "checkpoints": [
+    {
+      "id": "shrug",
+      "measure": "shrugRatio",
+      "limit": "max",
+      "threshold": 0.2,
+      "margin": 0.05,
+      "chosenBy": "Unchanged since the first estimate, and now checked against one person at the camera on 27 Nov 2026 (two-arm reps, no band, one distance, about 30 frames a second). A rep is flagged above 0.25 (0.2 plus the margin of 0.05). In a run of 21 reps grouped afterwards from their numbers, reps without a shrug read 0.154 to 0.216 and deliberate shrugs 0.366 to 0.449. In a run of 7 reps labelled by the person, five clean reps read 0.171 to 0.192 and two deliberate shrugs 0.298 and 0.368. The line sits between the highest clean rep (0.216) and the lowest shrug (0.298). The measure is how much the shoulder-to-ear distance shortens against the person's own starting position. Not tried on anyone else or with a band. The source gives no number.",
+      "priority": 1,
+      "cue": {
+        "text": "Shoulders down, away from your ears.",
+        "sourceName": "The Prehab Guys, exercise library: Isometric lateral raise, band",
+        "sourceUrl": "https://theprehabguys.com/vimeo-video/isometric-lateral-raise-band/"
+      }
+    },
+    {
+      "id": "range",
+      "measure": "wristRaiseDegPeak",
+      "limit": "max",
+      "threshold": 100,
+      "margin": 5,
+      "chosenBy": "Unchanged estimate: 90 is the wrist level with the shoulder, the target the source gives, and a rep is flagged above 105 (100 plus the margin of 5). On one person at the camera on 27 Nov 2026 (two-arm reps, no band, one distance) raises to shoulder level read 89 to 100, and one brisk rep read 106.4. The source gives shoulder level as the target and does not call going higher a mistake.",
+      "priority": 2,
+      "cue": {
+        "text": "Stop when your hands reach shoulder height.",
+        "sourceName": "Physitrack, exercise library: Dumbbell lateral raise (partial support: shoulder level is its target; it does not call higher a mistake)",
+        "sourceUrl": "https://ie.physitrack.com/home-exercise-video/dumbbell-lateral-raise"
+      }
+    },
+    {
+      "id": "tempo",
+      "measure": "lowerMs",
+      "limit": "min",
+      "threshold": 400,
+      "margin": 50,
+      "chosenBy": "Set from one person at the camera on 27 Nov 2026 (two-arm reps, no band, one distance, about 30 frames a second). The measure is the time from leaving the top of the raise to passing the 30 degree exit level, not the whole way down. In a run of 21 reps grouped afterwards from their numbers, reps lowered slowly on purpose read 500 to 633 ms, brisk reps 334 to 533 ms and dropped arms 199 to 250 ms. In a run of 7 reps labelled by the person, none of them rushed, the lowering took 533 to 900 ms. A rep is flagged under 350 ms (400 minus the margin of 50, about one and a half frames). Not tried on anyone else or with a band, which may slow the lowering. The source says to lower slowly and gives no number.",
+      "priority": 3,
+      "cue": {
+        "text": "Take longer on the way down.",
+        "sourceName": "The Prehab Guys, exercise library: Isometric lateral raise, band",
+        "sourceUrl": "https://theprehabguys.com/vimeo-video/isometric-lateral-raise-band/"
+      }
+    }
+  ],
+  "target": {
+    "sets": 1,
+    "reps": 6
+  }
+}

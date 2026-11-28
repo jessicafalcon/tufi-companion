@@ -1,0 +1,67 @@
+{
+  "id": "neck-side-tilt",
+  "name": "Side tilt, ear towards shoulder",
+  "version": "side-tilt-2",
+  "model": "face",
+  "facing": "front",
+  "equipment": null,
+  "start": {
+    "description": "Sit tall facing the camera, head upright, shoulders relaxed. Three tilts to each side.",
+    "measure": "headTiltAbsDeg",
+    "max": 8,
+    "holdMs": 1000
+  },
+  "repSignal": {
+    "measure": "headTiltAbsDeg",
+    "enter": 20,
+    "exit": 10
+  },
+  "checkpoints": [
+    {
+      "id": "shoulder-lift-opposite-side",
+      "measure": "shoulderLiftOppositeSide",
+      "limit": "max",
+      "threshold": 0.09,
+      "margin": 0.015,
+      "chosenBy": "Measured on one person in one run at the camera on 27 Nov 2026: ten tilts she labelled herself, five to each side, about a metre from a laptop camera; two more tilts she marked as done wrong were left out. The measure is the highest the shoulder on the side away from the tilt came during the tilt, against its own height while the head was upright, in shoulder widths. A tilt is flagged above 0.105 (0.09 plus the margin of 0.015). On her six clean tilts this shoulder read 0.018, 0.056, 0.062, 0.074, 0.044 and 0.049: the tilt itself moves the reading, so it is not near zero. On the two tilts where she lifted this shoulder on purpose it read 0.137 and 0.163. The line sits halfway between the highest clean tilt (0.074) and the lowest lifted one (0.137); the gap between them is 0.063 of a shoulder width. On the two tilts where she lifted the other shoulder, this one read 0.092 and 0.103, just under the line. One person, one run, one distance and one camera; not tried on anyone else. The source gives no number.",
+      "priority": 1,
+      "cue": {
+        "text": "Keep your shoulders low: only your head moves.",
+        "sourceName": "Chartered Society of Physiotherapy, Video exercises for neck pain (right and left side bending)",
+        "sourceUrl": "https://www.csp.org.uk/conditions/neck-pain/video-exercises-neck-pain"
+      }
+    },
+    {
+      "id": "shoulder-lift-same-side",
+      "measure": "shoulderLiftSameSide",
+      "limit": "max",
+      "threshold": 0.04,
+      "margin": 0.005,
+      "chosenBy": "Measured on one person in one run at the camera on 27 Nov 2026: ten tilts she labelled herself, five to each side, about a metre from a laptop camera; two more tilts she marked as done wrong were left out. The measure is the highest the shoulder the ear goes towards came during the tilt, against its own height while the head was upright, in shoulder widths. A tilt is flagged above 0.045 (0.04 plus the margin of 0.005). On her eight tilts without this shoulder lifted it read -0.015 to 0.030 (0.003, -0.011, 0.004, -0.002, 0.030, 0.026, -0.007, -0.015; the two highest were quick tilts with a short hold). On the two tilts where she lifted this shoulder on purpose it read 0.060 and 0.109. The line sits halfway between the highest clean tilt (0.030) and the lowest lifted one (0.060). The gap between them is narrow, 0.03 of a shoulder width, a few pixels of the picture, and the line is 0.015 from each: expect it to flag a clean tilt now and then, or to miss a small lift. One person, one run, one distance and one camera; not tried on anyone else. The source gives no number.",
+      "priority": 1,
+      "cue": {
+        "text": "Keep your shoulders low: only your head moves.",
+        "sourceName": "Chartered Society of Physiotherapy, Video exercises for neck pain (right and left side bending)",
+        "sourceUrl": "https://www.csp.org.uk/conditions/neck-pain/video-exercises-neck-pain"
+      }
+    },
+    {
+      "id": "hold",
+      "measure": "holdMs",
+      "limit": "min",
+      "threshold": 5000,
+      "margin": 2000,
+      "chosenBy": "source: Arthritis UK gives a hold of five seconds. The margin of 2 seconds is ours, so a hold under 3 seconds is flagged.",
+      "priority": 2,
+      "cue": {
+        "text": "Stay in the tilt a little longer.",
+        "sourceName": "Arthritis UK (formerly Versus Arthritis), Exercises for the neck (head tilt)",
+        "sourceUrl": "https://www.arthritis-uk.org/information-and-support/living-with-arthritis/health-and-wellbeing/exercising-with-arthritis/exercises-for-healthy-joints/exercises-for-the-neck/"
+      }
+    }
+  ],
+  "target": {
+    "sets": 1,
+    "reps": 6
+  }
+}

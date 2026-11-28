@@ -1,0 +1,194 @@
+/*
+ * Every styling value of Tufi lives here (task 2.1). Change these values, and only these, to restyle
+ * the app. The palette, the fonts, the sizes and the radii are those of Jessica's "journal" design (D-059, D-232).
+ */
+:root {
+  /* The journal palette (D-059). */
+  --tufi-white: #ffffff;
+  --tufi-paper: #f5f3ef; /* the sidebar */
+  --tufi-line: #e8e5df; /* borders */
+  --tufi-divider: #efece6; /* between rows */
+  --tufi-ink: #1f1f1c;
+  --tufi-ink-muted: #6b6862;
+  --tufi-ink-soft: #5e5b55;
+  --tufi-ink-secondary: #4a4741;
+  --tufi-ink-nav: #3a3833; /* a sidebar item that is not the page */
+  --tufi-ink-label: #6e6a63; /* the uppercase section labels */
+  --tufi-ink-intro: #2e2c28; /* the settings' serif intro (D-238) */
+  --tufi-primary: #2b6a4c; /* buttons, links */
+  --tufi-primary-hover: #1e4d37;
+  --tufi-logo: #4e9e7a; /* the logo, the switches */
+  --tufi-mint: #e2f1e9;
+  --tufi-mint-text: #2b6a4c;
+  --tufi-lavender: #eceafb;
+  --tufi-lavender-text: #4b3fa0;
+  --tufi-chip: #f0eee9; /* a neutral tag, the segmented control */
+  --tufi-outline: #d9d5ce; /* an outlined button */
+  --tufi-sample-line: #c98a5c; /* the "sample data" tag */
+  --tufi-sample-text: #8a4b22;
+  --tufi-flagged: #fbf1e3; /* a flagged rep */
+  --tufi-danger: #a23a2a; /* "Remove", a quiet red text button (D-237) */
+  --tufi-bar-off: #e9c58f; /* the scorecard's bar: detected, outside the form (D-235) */
+
+  /* The session's camera area (D-059, D-233). */
+  --tufi-stage: #2a2926;
+  --tufi-stage-light: rgb(255 255 255 / 0.92); /* the "In frame" pill */
+  --tufi-stage-dark: rgb(0 0 0 / 0.55); /* the "Joint positions only" pill */
+  --tufi-stage-band: rgb(20 20 18 / 0.78); /* the cue's band */
+  --tufi-stage-detail: #d8d5cf; /* the cue's second line */
+  --tufi-in-frame: #2b8a5c; /* the dot of "In frame" */
+  /* The rep list (D-233). */
+  --tufi-rep-todo: #8a8780;
+  --tufi-rep-todo-ring: #c9c5bd;
+  --tufi-rep-warning: #a2591c;
+
+  /* The names of task 2.1, kept for every screen that uses them, on the new palette. */
+  --tufi-background: var(--tufi-white);
+  --tufi-surface: var(--tufi-white);
+  --tufi-text: var(--tufi-ink);
+  --tufi-text-muted: var(--tufi-ink-muted);
+  --tufi-border: var(--tufi-line);
+  --tufi-accent: var(--tufi-primary);
+  --tufi-good: var(--tufi-primary);
+  --tufi-warn: var(--tufi-sample-text);
+
+  /* The week grid (D-051, D-220, D-223, D-225), on the design's colours (D-059); available time: D-232. */
+  --tufi-calendar-busy: #d6d1c8;
+  --tufi-calendar-free: var(--tufi-white); /* free time is the column's white (D-236) */
+  --tufi-calendar-suggested: var(--tufi-primary);
+  --tufi-calendar-low-energy: #f7e6c4;
+  --tufi-calendar-low-energy-text: #6e4a12;
+  --tufi-calendar-planned: var(--tufi-lavender);
+  --tufi-calendar-planned-text: var(--tufi-lavender-text);
+  --tufi-calendar-planned-line: #b9b2ea;
+  --tufi-calendar-grid-line: #f3f1ec; /* the faint hour lines */
+  --tufi-calendar-off-hours: transparent; /* the hours outside a day's own window (D-242): no colour, the column's plain background (D-076) */
+
+  /* Shapes. */
+  --tufi-radius: 1rem; /* cards, 16px */
+  --tufi-radius-panel: 1.25rem; /* the recommended-slot card, 20px */
+
+  /* Fonts: Inter and Source Serif 4, served by the app through next/font (D-059); the names are set in src/components/Document.tsx. */
+  --tufi-font-sans: var(--tufi-font-inter), Inter, system-ui, sans-serif;
+  --tufi-font-serif: var(--tufi-font-source-serif), "Source Serif 4", Georgia, serif;
+
+  /* Layout: the sidebar and the content beside it wrap at phone width (flex 1 1 240px and 999 1 560px). */
+  --tufi-sidebar-basis: 15rem;
+  --tufi-main-basis: 35rem;
+  --tufi-content-log: 63.25rem; /* the physician log: 900px of content and its padding (D-234) */
+  --tufi-content-wide: 75.75rem; /* the session: 1100px of content and its padding (D-233) */
+  --tufi-content-width: 75.75rem; /* as wide as the session (D-076): the member pages use the width there is at 1280 and wider; was 60.75rem (860px of content) */
+
+  /* The frame that mirrors the circle member's phone on the member's screen. */
+  --tufi-phone-width: 22rem;
+  --tufi-phone-height: 38rem;
+  /* The reviewer's figure of a rep (D-219): the body, the faint first frame, the faulty part, the reference line. */
+  --tufi-figure-body: var(--tufi-text-muted);
+  --tufi-figure-ghost: var(--tufi-border);
+  --tufi-figure-tint: var(--tufi-warn);
+  --tufi-figure-guide: var(--tufi-accent);
+  /* The reference animation's skeleton (D-071): the camera panel's look, from src/scorer/camera/overlay.ts. */
+  --tufi-figure-skeleton: rgb(255 255 255 / 0.9);
+  --tufi-figure-joint: var(--tufi-white);
+}
+
+@theme inline {
+  --color-background: var(--tufi-background);
+  --color-surface: var(--tufi-surface);
+  --color-paper: var(--tufi-paper);
+  --color-text: var(--tufi-text);
+  --color-muted: var(--tufi-text-muted);
+  --color-soft: var(--tufi-ink-soft);
+  --color-secondary: var(--tufi-ink-secondary);
+  --color-nav: var(--tufi-ink-nav);
+  --color-ink-label: var(--tufi-ink-label);
+  --color-ink-intro: var(--tufi-ink-intro);
+  --color-border: var(--tufi-border);
+  --color-divider: var(--tufi-divider);
+  --color-outline: var(--tufi-outline);
+  --color-accent: var(--tufi-accent);
+  --color-accent-hover: var(--tufi-primary-hover);
+  --color-logo: var(--tufi-logo);
+  --color-mint: var(--tufi-mint);
+  --color-mint-text: var(--tufi-mint-text);
+  --color-lavender: var(--tufi-lavender);
+  --color-lavender-text: var(--tufi-lavender-text);
+  --color-chip: var(--tufi-chip);
+  --color-sample-line: var(--tufi-sample-line);
+  --color-sample-text: var(--tufi-sample-text);
+  --color-flagged: var(--tufi-flagged);
+  --color-bar-off: var(--tufi-bar-off);
+  --color-danger: var(--tufi-danger);
+  --color-stage: var(--tufi-stage);
+  --color-stage-light: var(--tufi-stage-light);
+  --color-stage-dark: var(--tufi-stage-dark);
+  --color-stage-band: var(--tufi-stage-band);
+  --color-stage-detail: var(--tufi-stage-detail);
+  --color-in-frame: var(--tufi-in-frame);
+  --color-rep-todo: var(--tufi-rep-todo);
+  --color-rep-todo-ring: var(--tufi-rep-todo-ring);
+  --color-rep-warning: var(--tufi-rep-warning);
+  --color-good: var(--tufi-good);
+  --color-warn: var(--tufi-warn);
+  --color-calendar-busy: var(--tufi-calendar-busy);
+  --color-calendar-free: var(--tufi-calendar-free);
+  --color-calendar-suggested: var(--tufi-calendar-suggested);
+  --color-calendar-low-energy: var(--tufi-calendar-low-energy);
+  --color-calendar-planned: var(--tufi-calendar-planned);
+  --color-calendar-planned-text: var(--tufi-calendar-planned-text);
+  --color-calendar-planned-line: var(--tufi-calendar-planned-line);
+  --color-calendar-low-energy-text: var(--tufi-calendar-low-energy-text);
+  --color-grid-line: var(--tufi-calendar-grid-line);
+  --color-calendar-off-hours: var(--tufi-calendar-off-hours);
+  --color-figure-body: var(--tufi-figure-body);
+  --color-figure-ghost: var(--tufi-figure-ghost);
+  --color-figure-tint: var(--tufi-figure-tint);
+  --color-figure-guide: var(--tufi-figure-guide);
+  --color-figure-skeleton: var(--tufi-figure-skeleton);
+  --color-figure-joint: var(--tufi-figure-joint);
+
+  --radius-card: var(--tufi-radius);
+  --radius-panel: var(--tufi-radius-panel);
+
+  --font-sans: var(--tufi-font-sans);
+  --font-serif: var(--tufi-font-serif);
+
+  /* The design's type sizes. */
+  --text-label: 0.75rem; /* 12px, uppercase section labels */
+  --text-label--letter-spacing: 0.14em;
+  --text-tag-small: 0.8125rem; /* 13px: badges, the sample-data tag, a tile's source */
+  --text-tag: 0.875rem; /* 14px: the slot's tags */
+  --text-caption: 0.9375rem; /* 15px: a tile's caption, "Where this came from", "Edit routine" */
+  --text-row: 1.0625rem; /* 17px: a row of a list */
+  --text-row--line-height: 1.5;
+  --text-subline: 1.125rem; /* 18px */
+  --text-subline--line-height: 1.5;
+  --text-brand: 1.375rem; /* 22px: "Tufi" beside the logo */
+  --text-title: 1.875rem; /* 30px: the page's title, a tile's number */
+  --text-title--line-height: 1.2;
+  --text-headline: 2.75rem; /* 44px: the serif line in Tufi's voice */
+  --text-headline--line-height: 1.15;
+  --text-headline--letter-spacing: -0.01em;
+  --text-headline-compact: 1.75rem; /* 28px: Today's serif line, at most two lines (D-075) */
+  --text-headline-compact--line-height: 1.25;
+  --text-exercise: 2.25rem; /* 36px: the exercise's name on the session screen */
+  --text-exercise--line-height: 1.2;
+  --text-counter: 4.5rem; /* 72px: the reps that met the form */
+  --text-counter--line-height: 1;
+  --text-headline-card: 2.5rem; /* 40px: the scorecard's comparison */
+  --text-headline-card--line-height: 1.18;
+  --text-intro: 1.625rem; /* 26px: the settings' serif intro */
+  --text-intro--line-height: 1.45;
+  --text-group: 0.8125rem; /* 13px: the settings' group labels */
+  --text-group--letter-spacing: 0.14em;
+  --text-cue: 1.375rem; /* 22px: the cue quoted in the physician log */
+  --text-cue--line-height: 1.3;
+  --text-display: 3.25rem; /* 52px: the recommended slot's time */
+  --text-display--line-height: 1;
+
+  --container-sidebar: var(--tufi-sidebar-basis);
+  --container-main: var(--tufi-main-basis);
+  --container-content: var(--tufi-content-width);
+  --container-wide: var(--tufi-content-wide);
+  --container-log: var(--tufi-content-log);
+}

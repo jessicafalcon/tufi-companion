@@ -1,0 +1,79 @@
+# Local setup: the app and Postgres together. `npm run dev:up` starts the database,
+# runs the migrations as a separate command, then starts the app.
+# The values here are for local use only. Real settings come from the environment.
+
+x-app-environment: &app-environment
+  DATABASE_URL: postgres://tufi:tufi@db:5432/tufi
+  MODEL_PROVIDER: ${MODEL_PROVIDER:-recorded}
+  MODEL_NAME: ${MODEL_NAME:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  CALENDAR_DRIVER: ${CALENDAR_DRIVER:-fixture}
+  GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+  GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+  TOKEN_ENCRYPTION_KEY: ${TOKEN_ENCRYPTION_KEY:-}
+  DEMO_RESET_ENABLED: ${DEMO_RESET_ENABLED:-true}
+  DEMO_KEY: ${DEMO_KEY:-local-demo-key}
+  SCORER_DEFAULT: ${SCORER_DEFAULT:-camera}
+  SLOT_PICK: ${SLOT_PICK:-now}
+  WEARABLE_DRIVER: ${WEARABLE_DRIVER:-none}
+  CIRCLE_ENABLED: ${CIRCLE_ENABLED:-true}
+  NUDGE_DRIVER: ${NUDGE_DRIVER:-none}
+  TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+  TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+  TWILIO_WHATSAPP_FROM: ${TWILIO_WHATSAPP_FROM:-}
+  NUDGE_TO: ${NUDGE_TO:-}
+  WHATSAPP_PROVIDER: ${WHATSAPP_PROVIDER:-}
+  META_WHATSAPP_TOKEN: ${META_WHATSAPP_TOKEN:-}
+  META_PHONE_NUMBER_ID: ${META_PHONE_NUMBER_ID:-}
+  META_GRAPH_VERSION: ${META_GRAPH_VERSION:-}
+  CALLMEBOT_APIKEY: ${CALLMEBOT_APIKEY:-}
+  NUDGE_LINK_URL: ${NUDGE_LINK_URL:-}
+  # D-062: true opens the app on Today as the member, with no /demo step.
+  MEMBER_OPEN: ${MEMBER_OPEN:-false}
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tufi
+      POSTGRES_PASSWORD: tufi
+      POSTGRES_DB: tufi
+    ports:
+      # 54329 on the host, so it does not collide with a Postgres already running there.
+      - "54329:5432"
+    volumes:
+      - tufi-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tufi -d tufi"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    # The same image as the app, with another command.
+    image: tufi-app:local
+    build: .
+    command: ["node", "scripts/migrate.mjs"]
+    environment: *app-environment
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles: ["tools"]
+
+  app:
+    image: tufi-app:local
+    build: .
+    environment: *app-environment
+    ports:
+      - "${PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  tufi-db:

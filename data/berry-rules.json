@@ -1,0 +1,10 @@
+{
+  "version": "berries-3",
+  "showedUp": 10,
+  "formMax": 70,
+  "finished": 20,
+  "cap": 100,
+  "circleBoost": 0.1,
+  "openedByMemberMultiplier": 2,
+  "rewardedSessionsPerDay": 1
+}

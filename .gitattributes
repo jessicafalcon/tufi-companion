@@ -1,0 +1,4 @@
+# Both files are append-only logs written by several lanes. On a merge or rebase,
+# keep the entries of both sides instead of reporting a conflict.
+docs/build-log.md merge=union
+docs/decisions.md merge=union

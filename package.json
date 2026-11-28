@@ -1,0 +1,52 @@
+{
+  "name": "tufi",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "prepare": "git config core.hooksPath scripts/hooks || true",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:demo": "playwright test",
+    "test:demo:stage": "DEMO_STAGE=1 playwright test",
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "migrate": "node scripts/migrate.mjs",
+    "db:generate": "drizzle-kit generate",
+    "replay:berries": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./src/db/cli/register.mjs src/db/cli/replay-berries.ts",
+    "seed:demo": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./src/db/cli/register.mjs src/db/cli/seed-demo.ts",
+    "demo:beats": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./src/db/cli/register.mjs src/db/cli/five-beats.ts",
+    "model:replay": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./src/db/cli/register.mjs src/model/cli/replay.ts",
+    "dev:up": "docker compose build app && docker compose up --detach --wait db && docker compose run --rm migrate && docker compose up --detach --wait app",
+    "dev:down": "docker compose down",
+    "tunnel": "cloudflared tunnel --url http://localhost:3000"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "@mediapipe/tasks-vision": "1.2.3",
+    "drizzle-orm": "0.45.4",
+    "next": "16.4.6",
+    "postgres": "3.4.7",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^26",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "drizzle-kit": "0.31.11",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "5.1.2"
+  }
+}

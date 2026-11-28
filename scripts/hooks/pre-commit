@@ -1,0 +1,82 @@
+#!/bin/sh
+# Guards that run before every commit, in every worktree. See CLAUDE.md, "Guards".
+# Each guard prints what it refused and why. None of them can be skipped by an agent:
+# scripts/claude-hooks/guard-bash.mjs blocks "git commit --no-verify".
+root="$(git rev-parse --show-toplevel)"
+cd "$root" || exit 1
+branch="$(git symbolic-ref --short HEAD 2>/dev/null || echo detached)"
+staged="$(git diff --cached --name-only)"
+fail=0
+refuse() { echo "pre-commit: $1"; fail=1; }
+
+# 1. Secrets: no .env file, and no key or token in added lines.
+if printf '%s\n' "$staged" | grep -E '(^|/)\.env(\.local|\.production)?$' >/dev/null; then
+  refuse "a .env file is staged. Variables are listed in .env.example only."
+fi
+if git diff --cached -U0 | grep '^+' | grep -v '^+++' | grep -E -q \
+  'sk-ant-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|GOCSPX-[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----'; then
+  refuse "an added line looks like an API key, token or private key. Put it in .env."
+fi
+
+# 2. Append-only documents: past entries are never edited or removed.
+for doc in docs/decisions.md docs/build-log.md; do
+  if git cat-file -e "HEAD:$doc" 2>/dev/null; then
+    removed="$(git diff --cached --numstat -- "$doc" | awk '{print $2}')"
+    if [ -n "$removed" ] && [ "$removed" != "0" ]; then
+      refuse "$doc is append-only, and this commit changes or removes $removed existing line(s). Add a new entry instead."
+    fi
+  fi
+done
+
+# 3. Migrations that are already committed are never edited or deleted.
+if git diff --cached --name-status | grep -E '^[MDR][0-9]*[[:space:]]+src/db/migrations/[^[:space:]]*\.sql' >/dev/null; then
+  refuse "a committed migration file is changed or deleted. Write a new migration."
+fi
+
+# 4. Folder ownership: a lane branch commits only inside its own folders.
+#    This also keeps docs/contract.md and src/contract/ read-only for every lane.
+shared='^(docs/build-log\.md|docs/decisions\.md|package\.json|package-lock\.json|\.env\.example)$'
+case "$branch" in
+  main) own='.' ;;
+  # The one pull request branch that commits like main: PR #3, for the Qovery preview (D-248).
+  feat/berry-rewards) own='.' ; not='^$' ;;
+  lane/backend)  own='^(src/domain/|src/db/|src/app/api/|src/model/|data/)' ; not='^(data/exercises/|data/exercise-database\.json$)' ;;
+  lane/screens)  own='^(src/app/|src/components/)' ; not='^src/app/api/' ;;
+  lane/scorer)   own='^(src/scorer/|data/exercises/|public/models/)' ; not='^$' ;;
+  lane/research) own='^(data/exercise-database\.json$|docs/research/)' ; not='^$' ;;
+  *) own='' ; refuse "branch \"$branch\" is not main or a known lane (lane/backend, lane/screens, lane/scorer, lane/research)." ;;
+esac
+if [ "$branch" != "main" ] && [ -n "$own" ]; then
+  outside="$(printf '%s\n' "$staged" | grep -v '^$' | grep -E -v "$shared" | { grep -E -v "$own" ; true; })"
+  inside_forbidden="$(printf '%s\n' "$staged" | grep -v '^$' | { grep -E "$not" ; true; })"
+  for f in $outside $inside_forbidden; do
+    refuse "$branch may not change $f. Report it to the main session (contract changes use the contract-change skill)."
+  done
+fi
+
+# 5. Dependencies: a new package needs a decision entry in the same commit.
+if printf '%s\n' "$staged" | grep -q -x 'package.json' && git cat-file -e HEAD:package.json 2>/dev/null; then
+  # A temporary folder, not .git/: in a worktree .git is a file, not a folder.
+  pkgtmp="$(mktemp -d)"
+  git show HEAD:package.json > "$pkgtmp/before.json" 2>/dev/null
+  git show :package.json > "$pkgtmp/after.json" 2>/dev/null
+  if [ -s "$pkgtmp/before.json" ] && [ -s "$pkgtmp/after.json" ]; then
+    added="$(node -e '
+      const fs = require("fs");
+      const keys = (f) => { const p = JSON.parse(fs.readFileSync(f, "utf8")); return Object.keys({ ...p.dependencies, ...p.devDependencies }); };
+      const before = new Set(keys(process.argv[1]));
+      console.log(keys(process.argv[2]).filter((k) => !before.has(k)).join(" "));
+    ' "$pkgtmp/before.json" "$pkgtmp/after.json")" || refuse "could not compare package.json with the last commit."
+    if [ -n "$added" ] && ! printf '%s\n' "$staged" | grep -q -x 'docs/decisions.md'; then
+      refuse "new dependency ($added) without a decision entry. Add one to docs/decisions.md in this commit."
+    fi
+  else
+    refuse "could not read package.json from the last commit or the staged files."
+  fi
+  rm -rf "$pkgtmp"
+fi
+
+[ "$fail" -eq 0 ] || exit 1
+
+# 6. Typecheck, lint (including the architecture rules) and unit tests.
+exec "$root/scripts/check.sh"

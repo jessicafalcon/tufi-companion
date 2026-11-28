@@ -1,0 +1,109 @@
+{
+  "id": "standing-y-raise",
+  "name": "Standing Y raise",
+  "version": "y-raise-2",
+  "model": "pose",
+  "facing": "front",
+  "equipment": null,
+  "start": {
+    "description": "Stand tall facing the camera, arms hanging by your sides, far enough back that your hips are in the picture.",
+    "measure": "armRaiseDeg",
+    "max": 25,
+    "holdMs": 1000
+  },
+  "repSignal": {
+    "measure": "armRaiseDeg",
+    "enter": 70,
+    "exit": 40
+  },
+  "checkpoints": [
+    {
+      "id": "lean",
+      "measure": "torsoLeanDegPeak",
+      "limit": "max",
+      "threshold": 8,
+      "margin": 2,
+      "chosenBy": "Estimate, not measured on anyone (D-325): an upright torso should read within a few degrees of vertical with the model's hip points, and a deliberate side bend 15 degrees or more. A rep is flagged above 10 (8 plus the margin of 2). The measure is the largest angle over the rep between straight up and the line from the hips' midpoint to the shoulders' midpoint. To be set from Jessica's labelled runs.",
+      "priority": 1,
+      "cue": {
+        "text": "Keep your body upright as your arms go up.",
+        "sourceName": "Wrightington, Wigan and Leigh NHS Foundation Trust, Shoulder Exercises Level 2 (wall slide) (partial support: it asks for a neutral spine; the sideways lean is our reading)",
+        "sourceUrl": "https://www.wwl.nhs.uk/pdfreader/accessiblePDF/cnv-wwl-68ca8bcea7f534.35899399"
+      }
+    },
+    {
+      "id": "shrug",
+      "measure": "shrugRatio",
+      "limit": "max",
+      "threshold": 0.35,
+      "margin": 0.05,
+      "chosenBy": "Estimate, not measured on anyone (D-069, D-326): the lateral raise flags above 0.25, where clean reps to shoulder level read 0.15 to 0.22 and deliberate shrugs 0.30 to 0.45 on one person. Overhead the shoulder blades turn up and the shoulders rise on a clean rep too, so this line starts higher: a rep is flagged above 0.40 (0.35 plus the margin of 0.05). The measure is how much the shoulder-to-ear distance shortens against the person's own starting position; overhead the upper arms come close to the ears, which may move the ear points. To be set from Jessica's labelled runs.",
+      "priority": 2,
+      "cue": {
+        "text": "Shoulders down, away from your ears.",
+        "sourceName": "The Prehab Guys, exercise library: Standing shoulder Y, band assisted (names shrugging as a mistake)",
+        "sourceUrl": "https://theprehabguys.com/vimeo-video/standing-shoulder-y-band-assisted/"
+      }
+    },
+    {
+      "id": "range",
+      "measure": "armRaiseDegPeak",
+      "limit": "min",
+      "threshold": 125,
+      "margin": 5,
+      "chosenBy": "Estimate, not measured on anyone (D-325): a Y overhead reads 150 to 170 degrees of upper-arm elevation from hanging. In a flat front picture a lower arm is also a wider one, so this line is put low and the band from 120 to 140 is left to the too-wide row. A rep is flagged under 120 (125 minus the margin of 5). To be set from Jessica's labelled runs.",
+      "priority": 3,
+      "cue": {
+        "text": "Reach your arms up high, almost overhead.",
+        "sourceName": "The Prehab Guys, exercise library: Standing shoulder Y, band assisted (partial support: a target only)",
+        "sourceUrl": "https://theprehabguys.com/vimeo-video/standing-shoulder-y-band-assisted/"
+      }
+    },
+    {
+      "id": "too-wide",
+      "measure": "yArmFromUpDegWidest",
+      "limit": "max",
+      "threshold": 35,
+      "margin": 5,
+      "chosenBy": "Estimate, not measured on anyone (D-325): a Y is about 20 to 30 degrees from straight up on each side, a T is 90. The measure is each upper arm's median angle from the torso's axis (hips' midpoint to shoulders' midpoint, D-328) over the top of the rep, and the wider of the two sides is judged. A rep is flagged above 40 (35 plus the margin of 5). To be set from Jessica's labelled runs.",
+      "priority": 4,
+      "cue": {
+        "text": "Bring your arms in a little, into a Y, not a T.",
+        "sourceName": "FitCraft, Prone Y raise (weak support: a fitness page, on the lying version)",
+        "sourceUrl": "https://getfitcraft.com/exercises/y-raise"
+      }
+    },
+    {
+      "id": "too-narrow",
+      "measure": "yArmFromUpDegNarrowest",
+      "limit": "min",
+      "threshold": 10,
+      "margin": 3,
+      "chosenBy": "Estimate, not measured on anyone (D-325): an I, arms straight up, reads near 0 degrees from straight up. The measure is each upper arm's median angle from the torso's axis (hips' midpoint to shoulders' midpoint, D-328) over the top of the rep, and the narrower of the two sides is judged. A rep is flagged under 7 (10 minus the margin of 3). To be set from Jessica's labelled runs.",
+      "priority": 5,
+      "cue": {
+        "text": "Open your arms out into a Y, not straight up.",
+        "sourceName": "The Prehab Guys, exercise library: Standing shoulder Y, band assisted (names it as a mistake)",
+        "sourceUrl": "https://theprehabguys.com/vimeo-video/standing-shoulder-y-band-assisted/"
+      }
+    },
+    {
+      "id": "tempo",
+      "measure": "lowerMs",
+      "limit": "min",
+      "threshold": 700,
+      "margin": 100,
+      "chosenBy": "Estimate, not measured on anyone (D-069, D-326): the measure is the time from leaving the top of the rep to passing the 40 degree exit level, as for the lateral raise, which is flagged under 350 ms over about 55 degrees of arm travel. From a Y overhead the arms travel about 100 degrees to the exit level, nearly twice as far, so the line is about twice the lateral raise's: a rep is flagged under 600 ms (700 minus the margin of 100). The source says to lower slowly and gives no number. To be set from Jessica's labelled runs.",
+      "priority": 6,
+      "cue": {
+        "text": "Lower your arms slowly.",
+        "sourceName": "The Prehab Guys, exercise library: Standing shoulder Y, band assisted",
+        "sourceUrl": "https://theprehabguys.com/vimeo-video/standing-shoulder-y-band-assisted/"
+      }
+    }
+  ],
+  "target": {
+    "sets": 1,
+    "reps": 6
+  }
+}

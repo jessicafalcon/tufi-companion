@@ -1,0 +1,11 @@
+{
+  "version": "energy-2",
+  "baselineNights": 28,
+  "minValidNights": 14,
+  "wakeLowMinutes": 60,
+  "dipStart": "13:00",
+  "dipMinutes": 90,
+  "dipMaxExtraMinutes": 90,
+  "eveningLowMinutesBeforeBedtime": 120,
+  "fixtureShiftWeeks": 52
+}

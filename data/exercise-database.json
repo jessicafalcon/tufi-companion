@@ -1,0 +1,703 @@
+{
+  "version": "0.2.0",
+  "status": "Research from task 0.4, with the demo list locked by Jessica on 27 Nov 2026 (D-040). The locked list was chosen for visible faults (D-039), not from the 'first' tier.",
+  "date_read": "2026-11-27",
+  "limits": [
+    "No physiotherapist has reviewed this file. The researcher is not a clinician.",
+    "This file lists what public pages recommend. It says nothing about the cause of anyone's pain.",
+    "Pages were opened whole with a fetch tool that returns a written digest of the page, not the raw text. Videos and pictures on the pages were not seen. Numbers (holds, reps) should be spot-checked by a person before they are shown to a member.",
+    "Every 'camera' field is our inference. No source says anything about cameras.",
+    "Fields under 'source_says' come from the page. Fields under 'inferred' are ours."
+  ],
+  "tiers": {
+    "first": "Listed as an exercise for this ache by the CSP, the NHS or Arthritis UK (formerly Versus Arthritis).",
+    "supplementary": "Found on another page only (an NHS hospital leaflet, an exercise library or a training blog). Not in the three starting sources as a first exercise."
+  },
+  "aches": {
+    "neck": [
+      {
+        "id": "neck-head-turn",
+        "name": "Seated head turn",
+        "ache": "neck",
+        "tier": "first",
+        "position": {
+          "posture": "seated",
+          "camera": "facing"
+        },
+        "source_says": {
+          "movement": "Sit upright, shoulders relaxed and down, looking ahead. Turn the head slowly to one side, keeping the chin at the same height. Hold, come back to the middle, then do the other side.",
+          "dose": {
+            "sets": null,
+            "reps": "NHS: 3 each side. Arthritis UK: 5 each side.",
+            "hold_seconds": 5,
+            "frequency": "NHS: at least twice a week, as part of a wider set. Arthritis UK: not given."
+          },
+          "mistakes_and_cautions": [
+            "Turn only as far as is comfortable (NHS).",
+            "Keep the chin level while turning (Arthritis UK).",
+            "Keep the shoulders relaxed and down (NHS).",
+            "If it is uncomfortable sitting, it can be done lying down with the head supported (Arthritis UK)."
+          ]
+        },
+        "inferred": {
+          "camera_can_measure": "Face model: turn angle left and right, chin rising or dropping during the turn (nod angle), head tipping sideways during the turn, hold time at the end, speed. Pose model: shoulders lifting.",
+          "camera_cannot_measure": "Comfort or pain. Whether the turn comes from the neck or from twisting the trunk a little, unless the pose model also runs. The face model may lose the face at a large turn; to be tested in task 3.0.",
+          "faults_worth_detecting": [
+            "Chin drops or lifts during the turn (source: Arthritis UK).",
+            "No hold at the end, or rushed (source: both give a 5 second hold; NHS says slowly).",
+            "Shoulders lift (source: NHS says relaxed and down)."
+          ]
+        },
+        "sources": [
+          {
+            "name": "NHS, Flexibility exercises (neck rotation)",
+            "url": "https://www.nhs.uk/live-well/exercise/flexibility-exercises/",
+            "date_read": "2026-11-27",
+            "note": "Linked from the NHS neck pain page as its neck exercises. Page review was due 20 Nov 2026."
+          },
+          {
+            "name": "Arthritis UK (formerly Versus Arthritis), Exercises for the neck (head turn)",
+            "url": "https://www.arthritis-uk.org/information-and-support/living-with-arthritis/health-and-wellbeing/exercising-with-arthritis/exercises-for-healthy-joints/exercises-for-the-neck/",
+            "date_read": "2026-11-27",
+            "note": null
+          }
+        ]
+      },
+      {
+        "id": "neck-side-tilt",
+        "name": "Seated side tilt (ear towards shoulder)",
+        "ache": "neck",
+        "tier": "first",
+        "position": {
+          "posture": "seated",
+          "camera": "facing"
+        },
+        "source_says": {
+          "movement": "Sitting, tip the head sideways so the ear moves towards the shoulder. The shoulder stays down. Hold, come back to the middle, then do the other side.",
+          "dose": {
+            "sets": null,
+            "reps": "Arthritis UK: 5 each side. CSP: not given.",
+            "hold_seconds": 5,
+            "frequency": null
+          },
+          "mistakes_and_cautions": [
+            "Do not lift the shoulder to meet the ear (CSP).",
+            "Lead with the ear (Arthritis UK).",
+            "CSP also says the amount of chin tuck can be varied during the tilt. We do not use this.",
+            "A related NHS stretch holds the opposite shoulder down with the hand, 3 times each side, 5 second hold."
+          ]
+        },
+        "inferred": {
+          "camera_can_measure": "Face model: sideways tilt angle, unwanted turn or nod during the tilt, hold time. Pose model: the shoulder on the tilt side lifting (the shared shrug detector), and probably the tilt itself from the line between the ears or eyes.",
+          "camera_cannot_measure": "Comfort or pain. Whether the tilt is a stretch or just a lean of the whole trunk, unless shoulders are tracked.",
+          "faults_worth_detecting": [
+            "Shoulder lifts towards the ear (source: CSP).",
+            "Head turns or nods instead of tilting straight to the side (source: Arthritis UK says lead with the ear; partly our reading).",
+            "No hold (source: Arthritis UK, 5 seconds)."
+          ],
+          "note": "The shoulder fault needs the pose model. The tilt angle is best from the face model. D-023 runs one model at a time, so either both run for this exercise or the pose model measures the tilt alone. Task 3.0 should test this."
+        },
+        "sources": [
+          {
+            "name": "Chartered Society of Physiotherapy, Video exercises for neck pain (right and left side bending)",
+            "url": "https://www.csp.org.uk/conditions/neck-pain/video-exercises-neck-pain",
+            "date_read": "2026-11-27",
+            "note": "Page last reviewed 16 July 2020. Text read; videos not seen."
+          },
+          {
+            "name": "Arthritis UK (formerly Versus Arthritis), Exercises for the neck (head tilt)",
+            "url": "https://www.arthritis-uk.org/information-and-support/living-with-arthritis/health-and-wellbeing/exercising-with-arthritis/exercises-for-healthy-joints/exercises-for-the-neck/",
+            "date_read": "2026-11-27",
+            "note": null
+          }
+        ]
+      },
+      {
+        "id": "neck-chin-to-chest",
+        "name": "Seated nod (chin towards chest)",
+        "ache": "neck",
+        "tier": "first",
+        "position": {
+          "posture": "seated",
+          "camera": "facing"
+        },
+        "source_says": {
+          "movement": "Sitting tall, lower the chin slowly towards the chest. Hold, then come back up.",
+          "dose": {
+            "sets": null,
+            "reps": "Arthritis UK: 5. CSP: not given.",
+            "hold_seconds": 5,
+            "frequency": null
+          },
+          "mistakes_and_cautions": [
+            "Start from good posture: breastbone a little lifted, shoulder blades drawn back (CSP).",
+            "CSP's version is a small nod where the head moves and the neck does not bend. Arthritis UK's version goes all the way to the chest. They are not the same movement.",
+            "Sit if balance is a problem (Arthritis UK)."
+          ]
+        },
+        "inferred": {
+          "camera_can_measure": "Face model: nod angle, hold time, speed, unwanted turn or tilt.",
+          "camera_cannot_measure": "The difference between CSP's small nod and a full neck bend, reliably. Slumping of the upper back, from the front. The face model may lose the face when it points down; to be tested in task 3.0.",
+          "faults_worth_detecting": [
+            "No hold, or rushed (source: Arthritis UK, 5 seconds, slowly)."
+          ],
+          "note": "Few faults a room can see. Weak as a live demo exercise."
+        },
+        "sources": [
+          {
+            "name": "Arthritis UK (formerly Versus Arthritis), Exercises for the neck (chin to chest)",
+            "url": "https://www.arthritis-uk.org/information-and-support/living-with-arthritis/health-and-wellbeing/exercising-with-arthritis/exercises-for-healthy-joints/exercises-for-the-neck/",
+            "date_read": "2026-11-27",
+            "note": null
+          },
+          {
+            "name": "Chartered Society of Physiotherapy, Video exercises for neck pain (cervical nod)",
+            "url": "https://www.csp.org.uk/conditions/neck-pain/video-exercises-neck-pain",
+            "date_read": "2026-11-27",
+            "note": "Page last reviewed 16 July 2020. Text read; videos not seen."
+          }
+        ]
+      },
+      {
+        "id": "neck-chin-retraction",
+        "name": "Seated chin tuck (chin retraction)",
+        "ache": "neck",
+        "tier": "supplementary",
+        "position": {
+          "posture": "seated",
+          "camera": "side-on to see the movement; facing shows only the fault"
+        },
+        "source_says": {
+          "movement": "Sitting with a straight back, draw the chin straight in, keeping the neck and back straight. Hold at the end.",
+          "dose": {
+            "sets": null,
+            "reps": null,
+            "hold_seconds": null,
+            "frequency": null
+          },
+          "mistakes_and_cautions": [
+            "Do not tip the head forward.",
+            "The leaflet leaves holds and reps blank for the physio to fill in.",
+            "The leaflet says to ask a physio or GP if the exercises are painful."
+          ]
+        },
+        "inferred": {
+          "camera_can_measure": "Facing: the face model can see the head nodding down or up, which is the fault. Side-on: the pose model can see the ear moving back over the shoulder, roughly.",
+          "camera_cannot_measure": "Facing: the backward glide itself, because it is movement towards and away from the camera. Side-on: the face model does not work on a profile, and one ear point is a poor measure.",
+          "faults_worth_detecting": [
+            "Head tips forward (source: Cambridge leaflet).",
+            "Head tips back: not stated by the source we opened.",
+            "Shrugging: not stated by any source we opened."
+          ],
+          "note": "Not listed as a standalone first exercise by the CSP, NHS or Arthritis UK pages. It appears there only as a part of other movements."
+        },
+        "sources": [
+          {
+            "name": "Cambridge University Hospitals NHS Foundation Trust, physiotherapy leaflet: Neck exercises and advice (chin retraction)",
+            "url": "https://www.cuh.nhs.uk/patient-information/neck-exercises-and-advice/",
+            "date_read": "2026-11-27",
+            "note": "Approved 16 July 2024. A hospital leaflet meant to be filled in by a physio."
+          }
+        ]
+      }
+    ],
+    "shoulder": [
+      {
+        "id": "shoulder-arm-raise-side",
+        "name": "Arm raise to the side (no weight)",
+        "ache": "shoulder",
+        "tier": "first",
+        "position": {
+          "posture": "standing in the source; seated is our adaptation",
+          "camera": "facing"
+        },
+        "source_says": {
+          "movement": "Arms relaxed at the sides. Raise them as far as is comfortable, palms facing each other, hold, then lower. The source allows raising to the front, to the sides, or both.",
+          "dose": {
+            "sets": null,
+            "reps": 5,
+            "hold_seconds": "5 to 10",
+            "frequency": null
+          },
+          "mistakes_and_cautions": [
+            "Only as far as is comfortable.",
+            "Before each exercise, set the posture: shoulders gently back, head and neck relaxed, chest a little lifted.",
+            "Arthritis UK's shoulder pain page says raising the arm above the shoulder, or holding it away from the body, can hurt and is best avoided until the pain eases.",
+            "The NHS shoulder page says not to make up strenuous exercises or use heavy gym equipment."
+          ]
+        },
+        "inferred": {
+          "camera_can_measure": "Pose model: wrist and elbow height against the shoulder, left and right evenness, shoulders lifting towards the ears, hold time, speed up and down.",
+          "camera_cannot_measure": "Comfort or pain. Palm direction, reliably. Whether the arms are slightly in front of the body, from the front.",
+          "faults_worth_detecting": [
+            "Shrugging (source for the cue: The Prehab Guys band lateral raise page; Arthritis UK says head and neck relaxed).",
+            "No hold, or dropped fast (source: Arthritis UK hold; The Prehab Guys says lower slowly).",
+            "Going above shoulder height: a target, not a named fault. Arthritis UK's shoulder pain page supports stopping at or below shoulder height while sore."
+          ],
+          "note": "Doing it seated is our adaptation. The source page shows it standing."
+        },
+        "sources": [
+          {
+            "name": "Arthritis UK (formerly Versus Arthritis), Exercises for the shoulders (arm stretch, standing)",
+            "url": "https://www.arthritis-uk.org/information-and-support/living-with-arthritis/health-and-wellbeing/exercising-with-arthritis/exercises-for-healthy-joints/exercises-for-the-shoulders/",
+            "date_read": "2026-11-27",
+            "note": "Text read; the page's video was not seen."
+          },
+          {
+            "name": "Arthritis UK (formerly Versus Arthritis), Shoulder pain",
+            "url": "https://www.arthritis-uk.org/information-and-support/understanding-arthritis/conditions/shoulder-pain/",
+            "date_read": "2026-11-27",
+            "note": "For the caution about raising above the shoulder."
+          }
+        ]
+      },
+      {
+        "id": "shoulder-scaption-weights",
+        "name": "Arm raise at 45 degrees with light weights (scaption)",
+        "ache": "shoulder",
+        "tier": "first",
+        "position": {
+          "posture": "standing",
+          "camera": "facing"
+        },
+        "source_says": {
+          "movement": "Standing with a weight in each hand, arms straight at the sides, thumbs up, shoulders down and back. Raise the arms on a line about 45 degrees forward of straight out to the side, up to level with the shoulders, then lower.",
+          "dose": {
+            "sets": null,
+            "reps": null,
+            "hold_seconds": null,
+            "frequency": null
+          },
+          "mistakes_and_cautions": [
+            "Shoulders stay down and back.",
+            "Raise to parallel with the floor, not higher.",
+            "The page says to ask a physio or other professional before starting, and to seek urgent medical advice if an exercise makes the pain worse."
+          ]
+        },
+        "inferred": {
+          "camera_can_measure": "Pose model: wrist height against the shoulder, shoulders lifting, speed.",
+          "camera_cannot_measure": "The 45 degree angle, from the front. Thumb direction. The weight used.",
+          "faults_worth_detecting": [
+            "Shrugging (source: CSP says shoulders down and back).",
+            "Above shoulder height (source: CSP says up to parallel)."
+          ],
+          "note": "This is the closest thing to the brief's lateral raise in the three starting sources. It is fourth of five on the CSP page, after three assisted movements, so we read it as a later exercise, not a first one. That ordering is our reading."
+        },
+        "sources": [
+          {
+            "name": "Chartered Society of Physiotherapy, Video exercises for shoulder pain (scaption strengthening with weights)",
+            "url": "https://www.csp.org.uk/conditions/shoulder-pain/video-exercises-shoulder-pain",
+            "date_read": "2026-11-27",
+            "note": "Page last reviewed 30 July 2020. The NHS shoulder pain page links to this page as its exercises. Text read; videos not seen."
+          }
+        ]
+      },
+      {
+        "id": "shoulder-band-external-rotation",
+        "name": "Band stretch with elbows at the sides",
+        "ache": "shoulder",
+        "tier": "first",
+        "position": {
+          "posture": "not stated in the source; seated is our adaptation",
+          "camera": "facing"
+        },
+        "source_says": {
+          "movement": "Hold a light elastic band in both hands, elbows bent at waist height and tucked into the sides, hands in line with the shoulders. Keeping the elbows at the sides, move the hands apart to stretch the band as far as is comfortable. Hold, then bring the hands back.",
+          "dose": {
+            "sets": null,
+            "reps": 10,
+            "hold_seconds": "a count of 10",
+            "frequency": "3 times a day"
+          },
+          "mistakes_and_cautions": [
+            "Elbows stay at the sides.",
+            "Only as far as is comfortable.",
+            "Use a light band (the page names yellow or red)."
+          ]
+        },
+        "inferred": {
+          "camera_can_measure": "Pose model: distance between the wrists, elbows drifting away from the body, shoulders lifting, hold time, speed.",
+          "camera_cannot_measure": "Band tension. Comfort or pain. Small forearm rotation if the wrists are hidden by the body.",
+          "faults_worth_detecting": [
+            "Elbows leave the sides (source: Arthritis UK).",
+            "No hold, or rushed (source: Arthritis UK, count of 10).",
+            "Shrugging: not stated by this source. Our carry-over from the shared detector."
+          ],
+          "note": "The only band exercise in the three starting sources. A candidate to replace the band pull-apart if a band is wanted on stage. The 10 count hold is long for a live demo."
+        },
+        "sources": [
+          {
+            "name": "Arthritis UK (formerly Versus Arthritis), Exercises for the shoulders (resistance band stretch)",
+            "url": "https://www.arthritis-uk.org/information-and-support/living-with-arthritis/health-and-wellbeing/exercising-with-arthritis/exercises-for-healthy-joints/exercises-for-the-shoulders/",
+            "date_read": "2026-11-27",
+            "note": "Text read; the page's video was not seen."
+          }
+        ]
+      },
+      {
+        "id": "shoulder-blade-squeeze",
+        "name": "Shoulder blade squeeze",
+        "ache": "shoulder",
+        "tier": "first",
+        "position": {
+          "posture": "seated or standing",
+          "camera": "facing, but poorly visible"
+        },
+        "source_says": {
+          "movement": "Sitting tall, draw the shoulder blades back and together, then down. Hold each, then relax.",
+          "dose": {
+            "sets": null,
+            "reps": "Arthritis UK: 10. Cambridge: left blank.",
+            "hold_seconds": "Arthritis UK: 5 for each movement. Cambridge: 10.",
+            "frequency": null
+          },
+          "mistakes_and_cautions": [
+            "Relax between repeats (Arthritis UK).",
+            "Keep the head and neck relaxed (Arthritis UK posture check)."
+          ]
+        },
+        "inferred": {
+          "camera_can_measure": "Pose model: shoulders lifting. A small narrowing of the shoulder width, maybe.",
+          "camera_cannot_measure": "The squeeze itself. The shoulder blades are on the back and move a few centimetres.",
+          "faults_worth_detecting": [],
+          "note": "Well sourced but a poor fit for the camera."
+        },
+        "sources": [
+          {
+            "name": "Arthritis UK (formerly Versus Arthritis), Exercises for the shoulders (shoulder stretch)",
+            "url": "https://www.arthritis-uk.org/information-and-support/living-with-arthritis/health-and-wellbeing/exercising-with-arthritis/exercises-for-healthy-joints/exercises-for-the-shoulders/",
+            "date_read": "2026-11-27",
+            "note": null
+          },
+          {
+            "name": "Cambridge University Hospitals NHS Foundation Trust, physiotherapy leaflet: Shoulder strengthening exercises (scapula setting)",
+            "url": "https://www.cuh.nhs.uk/patient-information/shoulder-strengthening-exercises",
+            "date_read": "2026-11-27",
+            "note": "Approved 21 December 2023."
+          }
+        ]
+      },
+      {
+        "id": "shoulder-assisted-raise-clasped",
+        "name": "Assisted arm raise, hands clasped",
+        "ache": "shoulder",
+        "tier": "first",
+        "position": {
+          "posture": "not stated in the source",
+          "camera": "facing"
+        },
+        "source_says": {
+          "movement": "Clasp the hands in front of the body and raise them overhead, letting the stronger arm help the sore one.",
+          "dose": {
+            "sets": null,
+            "reps": null,
+            "hold_seconds": null,
+            "frequency": null
+          },
+          "mistakes_and_cautions": [
+            "None given for this exercise.",
+            "The page says to ask a physio or other professional before starting, and to seek urgent medical advice if an exercise makes the pain worse."
+          ]
+        },
+        "inferred": {
+          "camera_can_measure": "Pose model: wrist height, speed. Arms straight overhead may be cut off by the laptop camera frame when seated close.",
+          "camera_cannot_measure": "How much the stronger arm is helping. Comfort or pain.",
+          "faults_worth_detecting": [],
+          "note": "First on the CSP page. No fault named, so little for the scorer to judge."
+        },
+        "sources": [
+          {
+            "name": "Chartered Society of Physiotherapy, Video exercises for shoulder pain (assisted shoulder flexion)",
+            "url": "https://www.csp.org.uk/conditions/shoulder-pain/video-exercises-shoulder-pain",
+            "date_read": "2026-11-27",
+            "note": "Page last reviewed 30 July 2020. Text read; videos not seen."
+          }
+        ]
+      },
+      {
+        "id": "shoulder-band-lateral-raise",
+        "name": "Lateral raise with an elastic band (the brief's exercise)",
+        "ache": "shoulder",
+        "tier": "supplementary",
+        "position": {
+          "posture": "standing on the band in the source; seated is our adaptation",
+          "camera": "facing"
+        },
+        "source_says": {
+          "movement": "Stand on the middle of a band, one end in each hand, arms at the sides. Raise both arms out to the sides to shoulder height, hold, then lower slowly. The Physitrack page describes the same raise with dumbbells, to shoulder level, with the shoulder blades drawn back and down.",
+          "dose": {
+            "sets": null,
+            "reps": null,
+            "hold_seconds": "a prescribed time, not given",
+            "frequency": null
+          },
+          "mistakes_and_cautions": [
+            "Keep the upper shoulder muscles relaxed and do not shrug (The Prehab Guys).",
+            "Lower slowly (The Prehab Guys).",
+            "Raise to shoulder height or level. Neither page calls going higher a mistake.",
+            "Neither page mentions swinging.",
+            "Physitrack carries only a general disclaimer to consult a professional."
+          ]
+        },
+        "inferred": {
+          "camera_can_measure": "Pose model: wrist height against the shoulder, shoulders lifting, speed, hold time.",
+          "camera_cannot_measure": "Band tension. Whether the trunk leans to swing the arms, well, when seated.",
+          "faults_worth_detecting": [
+            "Shrugging (source: The Prehab Guys).",
+            "Dropping the arms fast (source: The Prehab Guys says lower slowly).",
+            "Above shoulder height: a target in both sources, not a named fault.",
+            "Swinging: no source opened supports it."
+          ],
+          "note": "Neither page says the exercise is for a new shoulder ache. Both are exercise libraries. The band adds load, and the NHS shoulder page advises against made-up strenuous exercise."
+        },
+        "sources": [
+          {
+            "name": "The Prehab Guys, exercise library: Isometric lateral raise, band",
+            "url": "https://theprehabguys.com/vimeo-video/isometric-lateral-raise-band/",
+            "date_read": "2026-11-27",
+            "note": "The brief's link redirects here. Text read; video not seen."
+          },
+          {
+            "name": "Physitrack, exercise library: Dumbbell lateral raise",
+            "url": "https://ie.physitrack.com/home-exercise-video/dumbbell-lateral-raise",
+            "date_read": "2026-11-27",
+            "note": "Text read; video not seen."
+          }
+        ]
+      },
+      {
+        "id": "shoulder-band-pull-apart",
+        "name": "Band pull-apart (the brief's exercise)",
+        "ache": "shoulder",
+        "tier": "supplementary",
+        "position": {
+          "posture": "not stated; seated is our adaptation",
+          "camera": "facing"
+        },
+        "source_says": {
+          "movement": "The Physitrack page describes a variant: start with the arms raised overhead holding a band with some tension, then push the arms apart and down to a T shape, trunk upright, arms slightly in front of the body. Its steps are written for a person with an upper-limb amputation, and its question section describes holding the band in front with both hands instead. The two do not match.",
+          "dose": {
+            "sets": null,
+            "reps": null,
+            "hold_seconds": null,
+            "frequency": null
+          },
+          "mistakes_and_cautions": [
+            "Keep the shoulders down and back, without shrugging (Physitrack question section).",
+            "Use a band light enough for you (Physitrack).",
+            "Going too fast is the common mistake; slow down, pause when the band is apart, return slowly (EliteFTS).",
+            "The upper shoulder muscles or the backs of the arms taking over, and too strong a band (EliteFTS)."
+          ]
+        },
+        "inferred": {
+          "camera_can_measure": "Pose model: distance between the wrists, wrist height, shoulders lifting, speed, pause when apart.",
+          "camera_cannot_measure": "Band tension. Shoulder blades squeezing.",
+          "faults_worth_detecting": [
+            "Shrugging (source: Physitrack question section).",
+            "Rushing (source: EliteFTS)."
+          ],
+          "note": "Not found in the CSP, NHS or Arthritis UK pages. EliteFTS is a strength-training blog; its author gives no clinical credentials and it is not about pain. An NHS sheet that seems to list this exercise could not be opened."
+        },
+        "sources": [
+          {
+            "name": "Physitrack, exercise library: How to perform the band pull-aparts",
+            "url": "https://www.physitrack.com/en-ie/exercise-library/how-to-perform-the-band-pull-aparts",
+            "date_read": "2026-11-27",
+            "note": "Text read; video not seen. The page describes an unusual variant."
+          },
+          {
+            "name": "EliteFTS, Band pull-aparts: dos and don'ts",
+            "url": "https://elitefts.com/blogs/training/band-pull-aparts-dos-and-donts",
+            "date_read": "2026-11-27",
+            "note": "A training blog from 2020, not a physiotherapy source."
+          }
+        ]
+      },
+      {
+        "id": "standing-y-raise",
+        "name": "Standing Y raise (no equipment)",
+        "ache": "shoulder",
+        "tier": "supplementary",
+        "position": {
+          "posture": "standing",
+          "camera": "facing"
+        },
+        "source_says": {
+          "movement": "Stand tall, arms by the sides. Keeping the elbows straight, raise both arms up and out into a Y, thumbs pointing up or out, until they are overhead, then lower them slowly. No page read describes exactly this version; this joins standing band, wall and lying versions.",
+          "dose": {
+            "sets": "Not given for this exercise. Nearest: 3 (NHS trust, wall slide; MSD Manuals, one-arm scaption).",
+            "reps": "Not given for this exercise. Nearest: 10 (NHS trust, wall slide; MSD Manuals); 5 to 10 slow reps (ACE, lying).",
+            "hold_seconds": "Not given for this exercise. ACE (lying): 1 to 2 in its rep version. Sussex (lying over a ball): 5 to 10.",
+            "frequency": "NHS trust: 3 to 4 times a week. MSD Manuals: once a day."
+          },
+          "angles": {
+            "y_width": "45 degrees from vertical (The Prehab Guys, standing; ACE, lying).",
+            "height": "Overhead (The Prehab Guys); about 165 degrees of arm elevation (NHS trust and Physitrack, wall slide)."
+          },
+          "mistakes_and_cautions": [
+            "Do not let the arms go straight up overhead; keep the Y (The Prehab Guys).",
+            "Do not shrug (The Prehab Guys; ACE).",
+            "Keep the spine neutral and the trunk braced throughout (NHS trust, wall slide).",
+            "Do not arch the lower back; go only as far as the point where it starts to arch (University of Sussex, lying over a ball; ACE, lying).",
+            "Keep the arms straight (Hinge Health).",
+            "Move slowly and with control; lower slowly (The Prehab Guys; NHS trust).",
+            "Stay in a pain-free range; do not bounce or push into pain (MSD Manuals; ACE).",
+            "Discomfort should ease within 2 hours; if pain lasts longer, do fewer reps; contact a physio if the exercises make the pain worse overall (NHS trust)."
+          ]
+        },
+        "inferred": {
+          "camera_can_measure": "Pose model: arm elevation from vertical, Y width (each arm's angle out from vertical), sideways lean of the torso (hip midpoint to shoulder midpoint), shrug (shoulder-to-ear), elbow angle, lowering time. Needs the wrists overhead and the hips in the picture.",
+          "camera_cannot_measure": "Arching the lower back, ribs flaring and leaning back, which are front-to-back movements a front camera sees poorly. Whether the arms are forward of the body. Thumb direction. Comfort or pain.",
+          "faults_worth_detecting": [
+            "Arms not high enough (source: target only, The Prehab Guys; not named as a mistake).",
+            "Y too narrow, arms straight up (source: The Prehab Guys, named).",
+            "Y too wide, towards a T (source: FitCraft, lying version, weak).",
+            "Torso leaning to one side (source: neutral spine only, NHS trust wall slide; the sideways lean is our inference).",
+            "Lower back arching or leaning back (source: University of Sussex, lying; ACE, lying; front camera sees it poorly).",
+            "Shrug (source: The Prehab Guys, named)."
+          ],
+          "note": "The sources let height give way to comfort and to the back's position, so a height threshold and an arch check pull in opposite directions. No physiotherapist has reviewed this."
+        },
+        "sources": [
+          {
+            "name": "The Prehab Guys, exercise library: Standing shoulder Y, band assisted",
+            "url": "https://theprehabguys.com/vimeo-video/standing-shoulder-y-band-assisted/",
+            "date_read": "2026-11-28",
+            "note": "Physio-run library; band or cable variant. 45 degrees from vertical; names arms straight up and shrugging."
+          },
+          {
+            "name": "Wrightington, Wigan and Leigh NHS Foundation Trust, Shoulder Exercises Level 2 (wall slide)",
+            "url": "https://www.wwl.nhs.uk/pdfreader/accessiblePDF/cnv-wwl-68ca8bcea7f534.35899399",
+            "date_read": "2026-11-28",
+            "note": "NHS MSK physiotherapy leaflet. Wall slide to about 165 degrees, Y position, neutral spine; 10 reps, 3 sets. Inner expiry date Jan 2026."
+          },
+          {
+            "name": "Physitrack, exercise library: Wall slide and lift away from wall",
+            "url": "https://uk.physitrack.com/home-exercise-video/wall-slide-and-lift-away-from-wall",
+            "date_read": "2026-11-28",
+            "note": "Same wording as the NHS trust leaflet."
+          },
+          {
+            "name": "Physitrack, exercise library: Shoulder ROM YWTL",
+            "url": "https://us.physitrack.com/home-exercise-video/shoulder-rom---ywtl",
+            "date_read": "2026-11-28",
+            "note": "Standing, no equipment, thumbs out. No angle or mistakes."
+          },
+          {
+            "name": "Hinge Health, Scapular stabilization exercises (resisted Y)",
+            "url": "https://www.hingehealth.com/resources/articles/scapular-stabilization-exercises/",
+            "date_read": "2026-11-28",
+            "note": "Reviewed by physical therapists. Arms straight; band version."
+          },
+          {
+            "name": "MSD Manuals, Standing shoulder scaption",
+            "url": "https://www.msdmanuals.com/home/multimedia/video/standing-shoulder-scaption",
+            "date_read": "2026-11-28",
+            "note": "Credits a hospital physical therapy department. One arm, 30 degrees forward, pain-free range, 3 sets of 10."
+          },
+          {
+            "name": "University of Sussex sport service, T, Y, W shoulders",
+            "url": "https://www.sussex.ac.uk/sport/documents/t-w-y.pdf",
+            "date_read": "2026-11-28",
+            "note": "Sport service handout, lying over a ball. Names lower back arching; stop where it starts."
+          },
+          {
+            "name": "ACE exercise library: Shoulder stability-mobility series, I-Y-T-W",
+            "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/237/shoulder-stability-mobility-series-i-y-t-w",
+            "date_read": "2026-11-28",
+            "note": "Fitness certification body, lying on the back. 45 degrees; names arching and shrugging."
+          },
+          {
+            "name": "FitCraft, Prone Y raise",
+            "url": "https://getfitcraft.com/exercises/y-raise",
+            "date_read": "2026-11-28",
+            "note": "Fitness app page, lying face down. Names the Y turning into an I or a T, shrugging, bent elbows, lower back arching."
+          }
+        ]
+      }
+    ]
+  },
+  "when_not_to_exercise": {
+    "note": "What the pages say. Reworded by us. Not a screening tool and not reviewed by a clinician.",
+    "items": [
+      {
+        "source": "NHS, Shoulder pain",
+        "url": "https://www.nhs.uk/conditions/shoulder-pain/",
+        "says": "Urgent GP appointment or 111 for: sudden or very bad pain; cannot move the arm; the arm or shoulder has changed shape or is badly swollen; pins and needles that do not go away; no feeling in the arm or shoulder; the arm or shoulder is hot or cold to the touch; pain that began after an injury or accident; severe pain in both shoulders; fever or feeling unwell. See a GP if the pain is getting worse, has not improved after 2 weeks, or the arm is very hard to move. Avoid activities that make it worse."
+      },
+      {
+        "source": "NHS, Neck pain",
+        "url": "https://www.nhs.uk/conditions/neck-pain-and-stiff-neck/",
+        "says": "No urgent list on this page. See a GP if the pain or stiffness lasts more than a few weeks, painkillers have not helped, you are worried, or there are other symptoms such as pins and needles or a cold arm."
+      },
+      {
+        "source": "Chartered Society of Physiotherapy, Video exercises for neck pain and for shoulder pain",
+        "url": "https://www.csp.org.uk/conditions/neck-pain/video-exercises-neck-pain",
+        "says": "Ask a physiotherapist or other health professional before starting a new exercise routine. If an exercise makes the pain worse, seek urgent medical advice. The shoulder page says the same."
+      },
+      {
+        "source": "Chartered Society of Physiotherapy, Managing your neck pain and Managing your shoulder pain",
+        "url": "https://www.csp.org.uk/conditions/managing-pain-home/managing-your-neck-pain",
+        "says": "See a GP for: pain getting worse despite self-care; no help from medication; feeling unwell with fever, night sweats or weight loss; night pain that stops sleep; changes in walking, balance, or weakness or heaviness in a limb; loss of coordination in the hands; pins and needles in an arm with pain; loss of bladder or bowel control; a hot swollen joint; morning stiffness over 30 minutes; a new severe headache. The shoulder page gives most of the same list."
+      },
+      {
+        "source": "Chartered Society of Physiotherapy, Getting help for shoulder pain",
+        "url": "https://www.csp.org.uk/conditions/shoulder-pain/getting-help-shoulder-pain",
+        "says": "Go to an emergency department after a significant injury or with very severe pain. See a GP or physio if simple exercises have not started to help after six weeks."
+      },
+      {
+        "source": "Arthritis UK (formerly Versus Arthritis), Neck pain",
+        "url": "https://www.arthritis-uk.org/information-and-support/understanding-arthritis/conditions/neck-pain/",
+        "says": "Some ache during or after exercise is normal. Stop an exercise that makes symptoms much worse. See a doctor for: pain, tingling, numbness or weakness in the arms or legs; sudden severe pain after a fall or injury; sudden stiffness with trouble lifting both arms; trouble walking, falls or clumsiness; dizziness or blackouts; pain not settling after two weeks."
+      },
+      {
+        "source": "Arthritis UK (formerly Versus Arthritis), Shoulder pain",
+        "url": "https://www.arthritis-uk.org/information-and-support/understanding-arthritis/conditions/shoulder-pain/",
+        "says": "See a doctor or physio if not better after two weeks. See a doctor soon for severe pain in both shoulders, or with feeling feverish or unwell. Avoid movements that really hurt."
+      },
+      {
+        "source": "Cambridge University Hospitals NHS Foundation Trust, Neck exercises and advice",
+        "url": "https://www.cuh.nhs.uk/patient-information/neck-exercises-and-advice/",
+        "says": "If the exercises are painful, ask a physio or GP. Stop a neck stretch if it causes dizziness."
+      }
+    ]
+  },
+  "not_opened": [
+    {
+      "url": "https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/neck-and-back-problems-and-conditions/exercises-for-neck-problems/",
+      "why": "The server refused the request (403). Not cited. The NHS inform shoulder exercise page and neck problems page were refused the same way."
+    },
+    {
+      "url": "https://northcheshireandmersey.nhs.uk/media/3aaixkhv/shoulder-strengthening-exercises-patient-advice-sheet.pdf",
+      "why": "PDF downloaded but its text could not be read. A search result suggests it lists a banded pull-apart. Not cited."
+    },
+    {
+      "url": "https://www.wwl.nhs.uk/pdfreader/accessiblePDF/cnv-wwl-68ca8bce9edd73.73954624",
+      "why": "PDF text could not be read. A search result suggests it describes the chin tuck as a straight backward glide with no tipping forward or back. Not cited."
+    }
+  ],
+  "locked": {
+    "decision": "D-040",
+    "date": "2026-11-27",
+    "reason_for_use": "Recurring neck and shoulder tightness from desk work",
+    "routine": [
+      {
+        "exerciseId": "shoulder-band-lateral-raise",
+        "sets": 1,
+        "reps": 6
+      },
+      {
+        "exerciseId": "shoulder-band-pull-apart",
+        "sets": 1,
+        "reps": 6
+      },
+      {
+        "exerciseId": "neck-side-tilt",
+        "sets": 1,
+        "reps": 6,
+        "note": "3 each side"
+      }
+    ],
+    "known_limits": "The two band exercises are in the 'supplementary' tier. No physiotherapist has reviewed the list. The reps are for the stage; the sources give 3 to 5 slow reps with a hold for the side tilt."
+  }
+}

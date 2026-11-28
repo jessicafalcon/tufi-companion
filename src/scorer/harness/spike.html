@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tufi scorer: frame-rate spike (task 3.0)</title>
+    <link rel="stylesheet" href="./harness.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Frame-rate spike (task 3.0)</h1>
+      <p class="muted">
+        Measures how fast the pose model and the Face Landmarker run on this laptop, each alone and both together, and how
+        steadily each reads a head tilt. It takes about 70 seconds. The video stays in this page: nothing is sent anywhere.
+      </p>
+      <div class="row">
+        <button id="start" class="primary">Start the measurement</button>
+        <button id="copy" disabled>Copy results</button>
+        <span id="state" class="muted">Sit about 1.5 m back, facing the camera, head and both shoulders in the picture.</span>
+      </div>
+      <div class="columns">
+        <div>
+          <div class="stage">
+            <video id="video" playsinline muted></video>
+            <div id="count" class="count" hidden></div>
+            <div id="instruction" class="banner" hidden></div>
+          </div>
+          <p class="muted">
+            Live: face tilt <span id="live-face">–</span>° · ear-line tilt <span id="live-ear">–</span>° ·
+            <span id="live-fps">–</span> frames/s
+          </p>
+          <p class="muted">Test without a person: <input id="clip" type="file" accept="video/*" /> plays a clip instead of the camera.</p>
+        </div>
+        <div>
+          <div class="panel">
+            <h2>Results</h2>
+            <pre id="results">Not run yet.</pre>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="./spike.ts"></script>
+  </body>
+</html>

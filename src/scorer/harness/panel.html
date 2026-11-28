@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tufi scorer: the session screen's camera panel</title>
+    <link rel="stylesheet" href="./harness.css" />
+  </head>
+  <body>
+    <main>
+      <h1>The camera panel, mounted as the session screen will mount it</h1>
+      <p class="muted">
+        A stand-in for the session screen: it takes the module from <code>createCameraScorerModule()</code>, renders its
+        Panel with React, starts the first exercise when the page opens, and goes on to the next when a set reaches its
+        target. The video stays in this page.
+      </p>
+      <div id="root"></div>
+    </main>
+    <script type="module" src="./panel.tsx"></script>
+  </body>
+</html>

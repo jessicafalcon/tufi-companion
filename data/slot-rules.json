@@ -1,0 +1,17 @@
+{
+  "version": "slot-2",
+  "lengthMinutes": 10,
+  "earliest": "07:00",
+  "latest": "23:00",
+  "gridMinutes": 5,
+  "timezone": "Europe/Paris",
+  "hours": {
+    "mon": { "earliest": "09:00", "latest": "17:00" },
+    "tue": { "earliest": "09:00", "latest": "17:00" },
+    "wed": { "earliest": "09:00", "latest": "17:00" },
+    "thu": { "earliest": "09:00", "latest": "17:00" },
+    "fri": { "earliest": "09:00", "latest": "17:00" },
+    "sat": { "earliest": "07:00", "latest": "22:00" },
+    "sun": { "earliest": "07:00", "latest": "22:00" }
+  }
+}

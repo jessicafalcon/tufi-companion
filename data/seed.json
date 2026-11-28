@@ -1,0 +1,106 @@
+{
+  "version": "seed-4",
+  "note": "The seeded start of the demo. Times are Paris times of day; days are relative to today. Earlier days are sample data and are labelled so on screen. Link tokens are not here: they are derived from DEMO_KEY when the seed runs.",
+  "member": {
+    "id": "d559a980-14c1-43af-b11d-660c2ec730ce",
+    "firstName": "Jessica"
+  },
+  "reviewer": {
+    "id": "b2dabaff-608e-4afc-99dd-1942ac891cb7",
+    "firstName": "Alan"
+  },
+  "circle": [
+    {
+      "id": "5a9fe9f4-be67-4604-a1d8-09bb01a7f296",
+      "firstName": "Camille"
+    },
+    {
+      "id": "490ba7cf-525a-4ec4-8012-5729722847f5",
+      "firstName": "Sofia"
+    },
+    {
+      "id": "9ba2987b-86c0-4290-9703-7ed6d378bd14",
+      "firstName": "Fabricio"
+    }
+  ],
+  "history": [
+    {
+      "ache": "neck",
+      "reported": {
+        "lastWeekday": 3
+      }
+    },
+    {
+      "ache": "shoulder",
+      "reported": {
+        "daysAgo": 0
+      }
+    }
+  ],
+  "routine": {
+    "id": "c878a62b-3fa4-44fa-a4a8-7629ac75a201",
+    "requestId": "74c1a8db-a57a-43c1-a6e0-74b1144c36fc",
+    "exercises": [
+      {
+        "exerciseId": "shoulder-band-lateral-raise",
+        "sets": 1,
+        "reps": 6
+      },
+      {
+        "exerciseId": "shoulder-band-pull-apart",
+        "sets": 1,
+        "reps": 6
+      },
+      {
+        "exerciseId": "neck-side-tilt",
+        "sets": 1,
+        "reps": 6
+      }
+    ],
+    "draftedAt": "09:25",
+    "sentAt": "09:30",
+    "validatedAt": "09:40"
+  },
+  "missedSlot": {
+    "start": "10:00"
+  },
+  "traceOptIn": true,
+  "sampleDays": [
+    {
+      "daysAgo": 3,
+      "at": "18:30",
+      "detected": [
+        6,
+        6,
+        6
+      ],
+      "metForm": [
+        4,
+        4,
+        3
+      ],
+      "circleJoined": false
+    },
+    {
+      "daysAgo": 2,
+      "at": "18:30",
+      "missed": true
+    },
+    {
+      "daysAgo": 1,
+      "at": "18:30",
+      "detected": [
+        6,
+        6,
+        6
+      ],
+      "metForm": [
+        5,
+        4,
+        4
+      ],
+      "circleJoined": false
+    }
+  ],
+  "startingBalance": 114
+}

@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.claude
+docs
+tests
+test-results
+playwright-report
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+Dockerfile
+docker-compose.yml

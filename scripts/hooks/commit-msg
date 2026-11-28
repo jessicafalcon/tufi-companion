@@ -1,0 +1,35 @@
+#!/bin/sh
+# Every commit starts with [tag]. A task commit ([1.3], [S.1]) must carry its
+# entry in docs/build-log.md in the same commit. See CLAUDE.md, "Documentation duty".
+first="$(head -n 1 "$1")"
+tag="$(printf '%s' "$first" | sed -n -E 's/^\[([^]]+)\] .+/\1/p')"
+log="docs/build-log.md"
+
+if [ -z "$tag" ]; then
+  echo "commit-msg: the message must start with a tag and a title, for example:"
+  echo "  [1.3] Slot rule with calendar fixture"
+  echo "  [docs] ...   [chore] ...   [fix] ..."
+  exit 1
+fi
+
+case "$tag" in
+  docs|chore|fix) exit 0 ;;
+esac
+
+if ! printf '%s' "$tag" | grep -E -q '^([0-9]+|S)\.[0-9]+$'; then
+  echo "commit-msg: unknown tag [$tag]. Use a task number from docs/brief.md, or docs, chore or fix."
+  exit 1
+fi
+
+if ! git diff --cached --name-only | grep -q -x "$log"; then
+  echo "commit-msg: task commit [$tag] does not include $log."
+  echo "Add the task's entry to the build log and commit it with the code."
+  exit 1
+fi
+
+if ! git show ":$log" | grep -F -q "## [$tag] "; then
+  echo "commit-msg: $log has no entry headed \"## [$tag] ...\"."
+  exit 1
+fi
+
+exit 0
