@@ -82,7 +82,8 @@ src/model/     the only place a model is called: providers, output check, templa
 src/scorer/    pose pipeline, detectors, rep counter (no network calls)
 src/app/       screens and API routes
 data/          versioned rule files: slot, energy, berries, exercises, cues, seed
-docs/          brief, contract, every decision (D-001 to D-250) and the build log
+docs/          brief, contract, every decision (over 200) and the build log
+design/        the design brief (HTML and PDF), the Tufi mascot and its animation
 ```
 
 **Fixed rules decide every step. A model only writes a sentence about what the rules decided.**
@@ -196,7 +197,7 @@ The full contract (states, events, tables, routes, facts schemas) is in `docs/co
 - **The nudge is fixed text.** No health content, the phone number read from the environment at send time and never stored or logged. It is refused when the member is not free.
 - **The camera stays in the browser.** The server receives rep results. Joint positions for a flagged rep are sent only if the member opted in, for the reviewer's replay.
 - **Rules and content are versioned data.** Exercises, thresholds, cues, berry values and slot hours live in `data/` with a version that is stored with every result, so any number on screen can be traced back (`/provenance`).
-- **Every decision is written down.** `docs/decisions.md` holds 250 numbered decisions, `docs/build-log.md` every task with the command that proved it done. Jessica built the whole app by supervising coding agents in separate worktrees, with git hooks enforcing folder ownership and an append-only log.
+- **Every decision is written down.** `docs/decisions.md` holds over 200 numbered decisions, `docs/build-log.md` every task with the command that proved it done. Jessica built the whole app by supervising coding agents in separate worktrees, with git hooks enforcing folder ownership and an append-only log.
 
 ## Honest limits
 
